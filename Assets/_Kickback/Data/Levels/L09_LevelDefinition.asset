@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abc6bad85bffe334f89238bae475c452, type: 3}
+  m_Name: L09_LevelDefinition
+  m_EditorClassIdentifier: Kickback.Runtime::Kickback.Level.LevelDefinition
+  id: L09
+  levelNumber: 9
+  displayName: Long Haul
+  worldIndex: 1
+  sceneName: L09
+  developerTime: 27.3
+  goldTime: 30
+  silverTime: 48
+  musicTrack: {fileID: 8300000, guid: 45cbe087212475f4d88972664dbec976, type: 3}
+  isFinale: 0
+  newIdeaNote: Mixed route across a wide yard

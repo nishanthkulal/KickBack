@@ -1,0 +1,23 @@
+{
+  "name": "Kickback.Editor",
+  "rootNamespace": "Kickback.Editor",
+  "references": [
+    "Portfolio.Core",
+    "Kickback.Runtime",
+    "Unity.InputSystem",
+    "Unity.TextMeshPro",
+    "Unity.Cinemachine",
+    "Unity.2D.Tilemap.Extras"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

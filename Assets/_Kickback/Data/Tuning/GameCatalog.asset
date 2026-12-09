@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b50453b08950c84685945b39d3b9cd7, type: 3}
+  m_Name: GameCatalog
+  m_EditorClassIdentifier: Kickback.Runtime::Kickback.Level.GameCatalog
+  worlds:
+  - {fileID: 11400000, guid: 0f4b01b1ad8add2429a3e0499a36309b, type: 2}
+  - {fileID: 11400000, guid: 2c40d5ab2ebbf8048903378c611b2e45, type: 2}
+  - {fileID: 11400000, guid: fa9430fe72a18344195293ce861d7ac6, type: 2}
+  allLevels:
+  - {fileID: 11400000, guid: ea2b4b36040310c439f60eaef55db11b, type: 2}
+  - {fileID: 11400000, guid: bf5210b5ccce2094d9b0609a4e91c7b2, type: 2}
+  - {fileID: 11400000, guid: 7fcb64b79e2a9b843acdeec18e004c36, type: 2}
+  - {fileID: 11400000, guid: a4c0a3965ae36034db6f071d71ef649b, type: 2}
+  - {fileID: 11400000, guid: fc4d901d9b5d66b48a63037fd3ac2d68, type: 2}
+  - {fileID: 11400000, guid: 34a1cb97d4fea13498b996754676b544, type: 2}
+  - {fileID: 11400000, guid: 41ebadb3950b2054abea04cb05fb1553, type: 2}
+  - {fileID: 11400000, guid: c7eea76190084c644bac2ccc9edb469f, type: 2}
+  - {fileID: 11400000, guid: c2c7a648e2abc2f4ab1c71489e7ca8a3, type: 2}
+  - {fileID: 11400000, guid: f19509e62ae41314d8c16973f90ed86b, type: 2}
+  - {fileID: 11400000, guid: e2ffc7fa5b13382438281b564eb2d4a5, type: 2}
+  - {fileID: 11400000, guid: 6894e9042888e98418c3ee5cf6713263, type: 2}
+  - {fileID: 11400000, guid: 7e9a0dab4e687544bb128c7a3e35425f, type: 2}
+  - {fileID: 11400000, guid: 17c0992d9c78c8341a6731e7ae206053, type: 2}
+  - {fileID: 11400000, guid: 446fab8e84654db4a9a257918019343e, type: 2}
+  - {fileID: 11400000, guid: 8b6892c49707b4144b4b9096c9ef2e4e, type: 2}
+  - {fileID: 11400000, guid: 0e0ea7d451514bc44819ed9529b2d333, type: 2}
+  - {fileID: 11400000, guid: d97a8e178f0dc2f44bd445fafad05751, type: 2}
+  - {fileID: 11400000, guid: c4c7a05ae5adf474c8200b6989359153, type: 2}
+  - {fileID: 11400000, guid: ebf398369fdc31f4da8dded4cfa427b6, type: 2}
+  - {fileID: 11400000, guid: ac4bf2d342e5c264abdc93c32792fee7, type: 2}
+  - {fileID: 11400000, guid: be7355b8aaab4cf4abac718c6dd5a513, type: 2}
+  - {fileID: 11400000, guid: 3beaea156bada6645967b16851137808, type: 2}
+  - {fileID: 11400000, guid: cf97a13c959a53543bc71f013b746fe3, type: 2}
+  - {fileID: 11400000, guid: a4874c469e1bc3c49824fb234760b0d2, type: 2}
+  - {fileID: 11400000, guid: 3926ede51c51032468917f45807068b4, type: 2}
+  - {fileID: 11400000, guid: 85a207efdae24b049aa9455e00cb1dea, type: 2}
+  - {fileID: 11400000, guid: ef0cfe80325c80e4baaec8ad9fdd60a2, type: 2}
+  - {fileID: 11400000, guid: e5b04cb200f039c4696ba46050b11bb9, type: 2}
+  - {fileID: 11400000, guid: 53f3b971df492a44fae705bb8863b209, type: 2}
+  menuMusic: {fileID: 8300000, guid: ee1c0a664895e534e991a761a7af8c15, type: 3}

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a864c9f8deeaf484e99628464691c190, type: 3}
+  m_Name: World2
+  m_EditorClassIdentifier: Kickback.Runtime::Kickback.Level.WorldDefinition
+  worldIndex: 2
+  worldName: Foundry
+  subtitle: Moving parts
+  primaryColor: {r: 0.8509804, g: 0.4117647, b: 0.23137255, a: 1}
+  accentColor: {r: 0.18039216, g: 0.6117647, b: 0.6117647, a: 1}
+  bannerSprite: {fileID: 21300000, guid: 2a3ad6e2631c98844b7ec40bbee67c9c, type: 3}
+  unlockRuleText: Clear Level 10
+  levels:
+  - {fileID: 11400000, guid: e2ffc7fa5b13382438281b564eb2d4a5, type: 2}
+  - {fileID: 11400000, guid: 6894e9042888e98418c3ee5cf6713263, type: 2}
+  - {fileID: 11400000, guid: 7e9a0dab4e687544bb128c7a3e35425f, type: 2}
+  - {fileID: 11400000, guid: 17c0992d9c78c8341a6731e7ae206053, type: 2}
+  - {fileID: 11400000, guid: 446fab8e84654db4a9a257918019343e, type: 2}
+  - {fileID: 11400000, guid: 8b6892c49707b4144b4b9096c9ef2e4e, type: 2}
+  - {fileID: 11400000, guid: 0e0ea7d451514bc44819ed9529b2d333, type: 2}
+  - {fileID: 11400000, guid: d97a8e178f0dc2f44bd445fafad05751, type: 2}
+  - {fileID: 11400000, guid: c4c7a05ae5adf474c8200b6989359153, type: 2}
+  - {fileID: 11400000, guid: ebf398369fdc31f4da8dded4cfa427b6, type: 2}

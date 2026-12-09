@@ -1,0 +1,11 @@
+{
+  "name": "com.portfolio.core",
+  "version": "1.0.0",
+  "displayName": "Portfolio Core",
+  "description": "Reusable core runtime systems for precision 2D games (event channels, pooling, tweening, save/settings, audio, state machine, UI theme).",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.inputsystem": "1.18.0",
+    "com.unity.ugui": "2.0.0"
+  }
+}

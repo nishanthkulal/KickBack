@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abc6bad85bffe334f89238bae475c452, type: 3}
+  m_Name: L18_LevelDefinition
+  m_EditorClassIdentifier: Kickback.Runtime::Kickback.Level.LevelDefinition
+  id: L18
+  levelNumber: 18
+  displayName: Rising Heat
+  worldIndex: 2
+  sceneName: L18
+  developerTime: 27.3
+  goldTime: 30
+  silverTime: 48
+  musicTrack: {fileID: 8300000, guid: 1b90865a41e54be4a809e174b938da6d, type: 3}
+  isFinale: 0
+  newIdeaNote: First lava chase

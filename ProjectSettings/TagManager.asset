@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 2
+  tags:
+  - NoReload
+  - KillZone
+  - ExitHatch
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - Ground
+  - Platform
+  - Player
+  - Hazard
+  - Blastable
+  - Projectile
+  - Effector
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: BackgroundFar
+    uniqueID: 1001
+    locked: 0
+  - name: BackgroundMid
+    uniqueID: 1002
+    locked: 0
+  - name: Tilemap
+    uniqueID: 1003
+    locked: 0
+  - name: Props
+    uniqueID: 1004
+    locked: 0
+  - name: Player
+    uniqueID: 1005
+    locked: 0
+  - name: VFX
+    uniqueID: 1006
+    locked: 0

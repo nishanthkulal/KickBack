@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21c375110e18e2b44a1f0485a303b178, type: 3}
+  m_Name: UiTheme
+  m_EditorClassIdentifier: Portfolio.Core::Portfolio.Core.UI.UiTheme
+  ink: {r: 0.11764706, g: 0.14117648, b: 0.1882353, a: 1}
+  cream: {r: 1, g: 0.95686275, b: 0.8784314, a: 1}
+  kickOrange: {r: 1, g: 0.47843137, b: 0.18431373, a: 1}
+  teal: {r: 0.18039216, g: 0.6117647, b: 0.6117647, a: 1}
+  hazardRed: {r: 0.8980392, g: 0.28235295, b: 0.3019608, a: 1}
+  successGreen: {r: 0.29803923, g: 0.7647059, b: 0.5411765, a: 1}
+  starGold: {r: 0.9607843, g: 0.77254903, b: 0.25882354, a: 1}
+  headingFont: {fileID: 11400000, guid: 48eb600b61c01c341a34cfcbf0c254e7, type: 2}
+  bodyFont: {fileID: 11400000, guid: ae5968fe8184f9940977a6c16a5db80b, type: 2}
+  panelSprite: {fileID: 21300000, guid: 5303fca801a8d5740830fd26e9fc52df, type: 3}
+  primaryButtonSprite: {fileID: 21300000, guid: e3c7d3684f09a2044b1b42399cfc2036, type: 3}
+  secondaryButtonSprite: {fileID: 21300000, guid: 00979270c08a1c646af70797b083fa39, type: 3}
+  levelTileSprite: {fileID: 21300000, guid: 1123fa2d1d104bd49b93bec3b3fbc726, type: 3}
+  stampFrameSprite: {fileID: 21300000, guid: 6da7c7d70c3571e49ae93a6118a517fd, type: 3}
+  lockIcon: {fileID: 21300000, guid: b7770d2b511861f4b98247893af9b8d2, type: 3}
+  hoverScale: 1.05
+  hoverDuration: 0.08
+  pressScale: 0.95
+  menuSlideDuration: 0.2
+  irisTransitionDuration: 0.35

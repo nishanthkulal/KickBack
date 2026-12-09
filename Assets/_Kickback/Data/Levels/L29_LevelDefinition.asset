@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abc6bad85bffe334f89238bae475c452, type: 3}
+  m_Name: L29_LevelDefinition
+  m_EditorClassIdentifier: Kickback.Runtime::Kickback.Level.LevelDefinition
+  id: L29
+  levelNumber: 29
+  displayName: Gauntlet Run
+  worldIndex: 3
+  sceneName: L29
+  developerTime: 40.9
+  goldTime: 45
+  silverTime: 72
+  musicTrack: {fileID: 8300000, guid: f5a8022afd2c96348b98b156c1de6f85, type: 3}
+  isFinale: 0
+  newIdeaNote: Every World 3 idea

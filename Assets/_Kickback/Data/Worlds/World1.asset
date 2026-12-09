@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a864c9f8deeaf484e99628464691c190, type: 3}
+  m_Name: World1
+  m_EditorClassIdentifier: Kickback.Runtime::Kickback.Level.WorldDefinition
+  worldIndex: 1
+  worldName: Scrapyard
+  subtitle: Teaches the verb
+  primaryColor: {r: 0.8509804, g: 0.4117647, b: 0.23137255, a: 1}
+  accentColor: {r: 0.18039216, g: 0.6117647, b: 0.6117647, a: 1}
+  bannerSprite: {fileID: 21300000, guid: 8abfd4c2c6532da4b80ca6a443630e31, type: 3}
+  unlockRuleText: Unlocked from start
+  levels:
+  - {fileID: 11400000, guid: ea2b4b36040310c439f60eaef55db11b, type: 2}
+  - {fileID: 11400000, guid: bf5210b5ccce2094d9b0609a4e91c7b2, type: 2}
+  - {fileID: 11400000, guid: 7fcb64b79e2a9b843acdeec18e004c36, type: 2}
+  - {fileID: 11400000, guid: a4c0a3965ae36034db6f071d71ef649b, type: 2}
+  - {fileID: 11400000, guid: fc4d901d9b5d66b48a63037fd3ac2d68, type: 2}
+  - {fileID: 11400000, guid: 34a1cb97d4fea13498b996754676b544, type: 2}
+  - {fileID: 11400000, guid: 41ebadb3950b2054abea04cb05fb1553, type: 2}
+  - {fileID: 11400000, guid: c7eea76190084c644bac2ccc9edb469f, type: 2}
+  - {fileID: 11400000, guid: c2c7a648e2abc2f4ab1c71489e7ca8a3, type: 2}
+  - {fileID: 11400000, guid: f19509e62ae41314d8c16973f90ed86b, type: 2}

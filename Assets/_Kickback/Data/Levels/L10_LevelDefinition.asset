@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abc6bad85bffe334f89238bae475c452, type: 3}
+  m_Name: L10_LevelDefinition
+  m_EditorClassIdentifier: Kickback.Runtime::Kickback.Level.LevelDefinition
+  id: L10
+  levelNumber: 10
+  displayName: Junk Tower
+  worldIndex: 1
+  sceneName: L10
+  developerTime: 54.5
+  goldTime: 60
+  silverTime: 96
+  musicTrack: {fileID: 8300000, guid: fa4e9aa7ad8a64e48a250da99a8acd11, type: 3}
+  isFinale: 1
+  newIdeaNote: Finale climb, 2 checkpoints

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abc6bad85bffe334f89238bae475c452, type: 3}
+  m_Name: L02_LevelDefinition
+  m_EditorClassIdentifier: Kickback.Runtime::Kickback.Level.LevelDefinition
+  id: L02
+  levelNumber: 2
+  displayName: Double Tap
+  worldIndex: 1
+  sceneName: L02
+  developerTime: 9.1
+  goldTime: 10
+  silverTime: 16
+  musicTrack: {fileID: 8300000, guid: 45cbe087212475f4d88972664dbec976, type: 3}
+  isFinale: 0
+  newIdeaNote: Two shots to climb a tall wall
