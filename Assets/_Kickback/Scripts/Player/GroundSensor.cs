@@ -93,6 +93,12 @@ namespace Kickback.Player
             _wasGrounded = foundGround;
         }
 
+        /// <summary>Closes the coyote-reload window, e.g. when a shot launches Pip off the ground.</summary>
+        public void CancelCoyote()
+        {
+            _coyoteTimer = 0f;
+        }
+
         public void ResetSensor()
         {
             IsGrounded = false;

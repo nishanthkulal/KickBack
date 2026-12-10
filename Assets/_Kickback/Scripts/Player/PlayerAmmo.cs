@@ -87,19 +87,25 @@ namespace Kickback.Player
         public bool TryConsumeBufferedFire()
         {
             EnsureInitialized();
-            bool hadBuffer = _magazine.HasBufferedFire;
-            bool fired = _magazine.TryConsumeBufferedFire();
-            if (!fired && hadBuffer && _magazine.CurrentShells <= 0)
-            {
-                EmptyFireAttempted?.Invoke();
-            }
-            return fired;
+            return _magazine.TryConsumeBufferedFire();
         }
 
         public void Tick(float deltaTime, bool isReloadEligibleGround)
         {
             EnsureInitialized();
+            bool hadBuffer = _magazine.HasBufferedFire;
             _magazine.Tick(deltaTime, isReloadEligibleGround);
+            // A press made with no shells that expired without firing: flash the HUD once.
+            if (hadBuffer && !_magazine.HasBufferedFire && _magazine.CurrentShells <= 0)
+            {
+                EmptyFireAttempted?.Invoke();
+            }
+        }
+
+        public void ResetGroundedTimer()
+        {
+            EnsureInitialized();
+            _magazine.ResetGroundedTimer();
         }
 
         public bool AddOrbShell()

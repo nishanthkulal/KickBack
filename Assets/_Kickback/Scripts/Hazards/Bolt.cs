@@ -16,6 +16,7 @@ namespace Kickback.Hazards
         [SerializeField] private SfxCue sfxDeflect;
 
         private SpriteRenderer _sr;
+        private Rigidbody2D _rb;
         private Vector2 _velocity;
         private float _lifetime;
         private bool _reflected;
@@ -26,12 +27,26 @@ namespace Kickback.Hazards
         private void Awake()
         {
             _sr = GetComponent<SpriteRenderer>();
+            EnsureBody();
+        }
+
+        // Trigger contacts need a Rigidbody2D on one side. Bolt targets and walls are static, so without a
+        // kinematic body here a bolt would fly straight through them and never open a gate.
+        private void EnsureBody()
+        {
+            if (_rb != null) return;
+            if (!TryGetComponent(out _rb)) _rb = gameObject.AddComponent<Rigidbody2D>();
+            _rb.bodyType = RigidbodyType2D.Kinematic;
+            _rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+            _rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
         }
 
         public void Launch(Vector2 pos, Vector2 velocity, Sprite enemySpr, Sprite reflectedSpr, SfxCue deflectCue, Action<Bolt> onReturn)
         {
             if (_sr == null) _sr = GetComponent<SpriteRenderer>();
+            EnsureBody();
             transform.position = pos;
+            _rb.position = pos;
             _velocity = velocity;
             enemySprite = enemySpr;
             reflectedSprite = reflectedSpr;
@@ -43,10 +58,10 @@ namespace Kickback.Hazards
             UpdateRotation();
         }
 
-        private void Update()
+        private void FixedUpdate()
         {
-            transform.position += (Vector3)(_velocity * Time.deltaTime);
-            _lifetime -= Time.deltaTime;
+            _rb.MovePosition(_rb.position + _velocity * Time.fixedDeltaTime);
+            _lifetime -= Time.fixedDeltaTime;
             if (_lifetime <= 0f)
             {
                 ReturnNow();
@@ -113,6 +128,7 @@ namespace Kickback.Hazards
             {
                 float angle = Mathf.Atan2(_velocity.y, _velocity.x) * Mathf.Rad2Deg;
                 transform.rotation = Quaternion.Euler(0f, 0f, angle);
+                if (_rb != null) _rb.rotation = angle;
             }
         }
 

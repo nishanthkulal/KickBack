@@ -747,10 +747,14 @@ namespace Kickback.Editor
                 TargetActivatedChannel = ev.targetActivated
             };
 
+            AssetDatabase.SaveAssets();
             for (int i = 0; i < 30; i++)
             {
                 var def = catalog.allLevels[i];
                 var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                // Opening a scene in Single mode unloads assets no scene references, which destroys the in-memory
+                // RuleTile objects; SetTile(null) then silently leaves the tilemap empty. Reload them for every level.
+                ctx.GroundTiles = ReloadRuleTiles(ruleTiles);
                 var rootGo = new GameObject("LevelRoot", typeof(LevelRoot));
                 var root = rootGo.GetComponent<LevelRoot>();
                 KickbackLevelLayoutBuilder.PopulateLevel(def.levelNumber, def, root, ctx);
@@ -758,6 +762,24 @@ namespace Kickback.Editor
                 PrefabUtility.InstantiatePrefab(gameplayRigPrefab);
                 EditorSceneManager.SaveScene(scene, $"Assets/_Kickback/Scenes/Levels/{def.sceneName}.unity");
             }
+        }
+
+        private static RuleTile[] ReloadRuleTiles(RuleTile[] original)
+        {
+            string[] paths =
+            {
+                "Assets/_Kickback/Data/Worlds/RuleTile_W1.asset",
+                "Assets/_Kickback/Data/Worlds/RuleTile_W2.asset",
+                "Assets/_Kickback/Data/Worlds/RuleTile_W3.asset"
+            };
+            var result = new RuleTile[paths.Length];
+            for (int i = 0; i < paths.Length; i++)
+            {
+                result[i] = AssetDatabase.LoadAssetAtPath<RuleTile>(paths[i]);
+                if (result[i] == null && original != null && i < original.Length) result[i] = original[i];
+                if (result[i] == null) Debug.LogError($"[KickbackProjectBuilder] Missing ground RuleTile at {paths[i]}; level tilemaps would be empty.");
+            }
+            return result;
         }
 
         private static void RegisterBuildScenes()

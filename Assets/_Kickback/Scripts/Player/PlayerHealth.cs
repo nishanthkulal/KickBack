@@ -21,6 +21,9 @@ namespace Kickback.Player
         private Vector2 _respawnPoint;
         private bool _isDead;
         private bool _levelFinished;
+        private Coroutine _deathRoutine;
+        private bool _freezeActive;
+        private float _freezePrevScale = 1f;
 
         public bool IsDead => _isDead;
 
@@ -84,7 +87,20 @@ namespace Kickback.Player
         public void Die()
         {
             if (_isDead || _levelFinished) return;
-            StartCoroutine(DeathRespawnRoutine());
+            _deathRoutine = StartCoroutine(DeathRespawnRoutine());
+        }
+
+        private void OnDisable()
+        {
+            // Never leave the game frozen if Pip is disabled or destroyed during the death hit-stop.
+            EndFreeze();
+        }
+
+        private void EndFreeze()
+        {
+            if (!_freezeActive) return;
+            _freezeActive = false;
+            if (Time.timeScale == 0f) Time.timeScale = _freezePrevScale > 0f ? _freezePrevScale : 1f;
         }
 
         private IEnumerator DeathRespawnRoutine()
@@ -100,12 +116,13 @@ namespace Kickback.Player
             float totalDelay = tuning != null ? tuning.respawnDelay : 0.50f;
             bool allowFreeze = !ServiceLocator.TryGet<ISettingsService>(out var s) || s.Current.screenShake > 0.001f;
 
-            if (allowFreeze && freeze > 0f)
+            if (allowFreeze && freeze > 0f && Time.timeScale > 0f)
             {
-                float prevScale = Time.timeScale;
+                _freezePrevScale = Time.timeScale;
+                _freezeActive = true;
                 Time.timeScale = 0f;
                 yield return new WaitForSecondsRealtime(freeze);
-                if (Time.timeScale == 0f) Time.timeScale = prevScale > 0f ? prevScale : 1f;
+                EndFreeze();
             }
 
             if (visualRoot != null) visualRoot.SetActive(false);
@@ -113,6 +130,7 @@ namespace Kickback.Player
             float remaining = Mathf.Max(0.05f, totalDelay - (allowFreeze ? freeze : 0f));
             yield return new WaitForSecondsRealtime(remaining);
 
+            _deathRoutine = null;
             if (!_levelFinished)
             {
                 RespawnNow();
@@ -121,6 +139,13 @@ namespace Kickback.Player
 
         public void RespawnNow()
         {
+            // A quick restart during the death sequence replaces it; stop it so it can't respawn Pip a second time.
+            if (_deathRoutine != null)
+            {
+                StopCoroutine(_deathRoutine);
+                _deathRoutine = null;
+            }
+            EndFreeze();
             _isDead = false;
             if (visualRoot != null) visualRoot.SetActive(true);
             motor?.SetFrozen(false);

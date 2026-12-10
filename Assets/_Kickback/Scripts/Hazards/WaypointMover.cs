@@ -16,6 +16,9 @@ namespace Kickback.Hazards
         private int _dir = 1;
         private float _pauseTimer;
 
+        /// <summary>World velocity this platform moved at during its last physics step (used to carry riders).</summary>
+        public Vector2 CurrentVelocity { get; private set; }
+
         private void Awake()
         {
             _rb = GetComponent<Rigidbody2D>();
@@ -33,15 +36,17 @@ namespace Kickback.Hazards
 
         private void FixedUpdate()
         {
-            if (localOffsets == null || localOffsets.Length < 2) return;
+            if (localOffsets == null || localOffsets.Length < 2) { CurrentVelocity = Vector2.zero; return; }
             if (_pauseTimer > 0f)
             {
                 _pauseTimer -= Time.fixedDeltaTime;
+                CurrentVelocity = Vector2.zero;
                 return;
             }
 
             Vector3 target = _origin + localOffsets[_index];
             Vector3 next = Vector3.MoveTowards(_rb.position, target, speed * Time.fixedDeltaTime);
+            CurrentVelocity = ((Vector2)next - _rb.position) / Time.fixedDeltaTime;
             _rb.MovePosition(next);
 
             if ((next - target).sqrMagnitude < 0.0004f)

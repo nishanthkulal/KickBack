@@ -119,6 +119,17 @@ namespace Kickback.Level
                     inputReader.PausePressed -= TogglePause;
                 }
             }
+            if (ServiceLocator.TryGet<GameStateMachine>(out var gsm))
+            {
+                if (sub) gsm.StateChanged += OnGameStateChanged;
+                else gsm.StateChanged -= OnGameStateChanged;
+            }
+        }
+
+        private void OnGameStateChanged(GameState prev, GameState next)
+        {
+            // The state machine turns the Gameplay map off while paused; keep Pause itself alive so Esc / Start resumes.
+            inputReader?.SetPauseActionEnabled(next == GameState.Paused);
         }
 
         private void BeginSession()

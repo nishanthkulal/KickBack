@@ -611,6 +611,9 @@ namespace Kickback.Editor
                     FillRect(4, 14, 8, 2);
                     AddCheckpoint(8f, 16.0f);
                     AddOneWay(0f, 18.5f);
+                    // Step ledge between checkpoint 2 (top y=16) and the exit block (top y=24): two stacked shots lift
+                    // Pip at most ~6.7 units, so without it the exit could not be reached with the standard 2 shells.
+                    AddOneWay(9.5f, 19.5f);
                     FillRect(12, 21, 10, 3);
                     spawnGo.position = new Vector2(-2f, 0.5f);
                     exitHatch = AddExitHatch(18.5f, 25.0f);
@@ -727,10 +730,16 @@ namespace Kickback.Editor
                     AddConveyor(1.5f, 2.5f, 5, 4f);
                     FillRect(-3, 7, 6, 2);
                     AddCheckpoint(0f, 9.0f);
-                    AddSteamVent(6.5f, 8.0f, 9f, 36f);
+                    // Vent sits on the checkpoint-1 platform beside the ledge so its column rises past the ledge's
+                    // left edge. (At x=6.5 it ran into the ledge's underside and pinned Pip there: the climb to
+                    // checkpoint 2 was impossible with 2 shells.)
+                    AddSteamVent(1.0f, 9.25f, 9f, 36f);
                     FillRect(2, 15, 7, 2);
                     AddCrusher(5f, 20.5f, 4.0f, 0.2f);
                     AddCheckpoint(8f, 17.0f);
+                    // Step ledge right of the crusher: checkpoint-2 ledge (top 17) to the upper platform (top 26) is ~9 units,
+                    // beyond two stacked shots (~6.6) and the orb below sits under that platform's ceiling.
+                    AddOneWay(7.5f, 21.0f);
                     AddOrb(0f, 21.5f);
                     FillRect(-3, 24, 7, 2);
                     FillRect(9, 27, 10, 3);
@@ -857,15 +866,22 @@ namespace Kickback.Editor
                     AddCheckpoint(0f, 8.0f);
                     AddOilSlick(1.5f, 8.5f, 2);
                     AddOrb(6.5f, 10.5f);
+                    // Step ledges: checkpoint 1 -> 2 (top 8 -> 15) and 2 -> 3 (top 15 -> 23) each need more than
+                    // two stacked shots (~6.6 units), and the orb below sits under the checkpoint-2 ceiling.
+                    AddOneWay(1.0f, 11.5f);
+                    AddOneWay(6.0f, 18.5f);
                     FillRect(4, 13, 6, 2);
                     AddCheckpoint(7f, 15.0f);
                     AddTurret(6f, 15.5f);
                     var gate30 = AddGate(2f, 19.5f, false);
-                    AddBoltTarget(0f, 18.0f, new[] { gate30 });
+                    // Target sits below the gate's bottom edge (y 18.0) so a deflected bolt can reach it; at y 18 the gate blocked it.
+                    AddBoltTarget(0f, 17.0f, new[] { gate30 });
                     FillRect(-3, 21, 7, 2);
                     AddCheckpoint(0f, 23.0f);
                     AddBouncePad(2.5f, 23.5f, new Vector2(0f, 16f));
                     AddOrb(6.0f, 28.0f);
+                    // Checkpoint 3 -> exit is ~12 units; bounce pad + orb peak near y 31.6, short of the exit ledge (top 35).
+                    AddOneWay(7.5f, 30.5f);
                     FillRect(10, 32, 10, 3);
                     spawnGo.position = new Vector2(-1.5f, 0.5f);
                     exitHatch = AddExitHatch(16.5f, 36.0f);

@@ -119,6 +119,9 @@ namespace Kickback.Player
             float maxSpd = tuning != null ? tuning.maxSpeed : 22f;
 
             _rb.linearVelocity = RecoilMath.ComputeRecoilVelocity(_rb.linearVelocity, aimDir, carry, recoil, maxSpd);
+            // A shot that lifts Pip off the ground must not be refilled by the coyote-reload window.
+            groundSensor?.CancelCoyote();
+            playerAmmo?.ResetGroundedTimer();
             aimController?.TriggerKickback();
             if (blastEmitter != null && aimController != null)
             {
@@ -142,6 +145,13 @@ namespace Kickback.Player
                 if (eff != null && eff.enabled)
                 {
                     surfaceX = eff.speed;
+                }
+
+                // Ride moving platforms: match the platform's horizontal speed instead of braking to world zero.
+                var mover = groundSensor.CurrentSurface.GetComponentInParent<Kickback.Hazards.WaypointMover>();
+                if (mover != null)
+                {
+                    surfaceX += mover.CurrentVelocity.x;
                 }
             }
 

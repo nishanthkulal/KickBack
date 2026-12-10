@@ -72,6 +72,14 @@ namespace Kickback.Player
             }
         }
 
+        /// <summary>Keeps the Pause action (Esc / Start) listening while the Gameplay map is off, so the pause menu can be closed with the same button.</summary>
+        public void SetPauseActionEnabled(bool enabled)
+        {
+            if (_pauseAction == null) return;
+            if (enabled) _pauseAction.Enable();
+            else if (!_pauseAction.actionMap.enabled) _pauseAction.Disable();
+        }
+
         private void BindActions()
         {
             if (inputActions == null) return;

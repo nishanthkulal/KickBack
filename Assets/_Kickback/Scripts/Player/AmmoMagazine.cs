@@ -15,8 +15,6 @@ namespace Kickback.Player
         private float _cooldownTimer;
         private float _fireBufferTimer;
         private float _groundedTimer;
-        private bool _wasGroundedEligible;
-
         public int CurrentShells { get; private set; }
         public int MaxShells => _assistExtraShell ? _assistCapacity : _baseCapacity;
         public bool HasBufferedFire => _fireBufferTimer > 0f;
@@ -63,11 +61,8 @@ namespace Kickback.Player
         {
             if (_fireBufferTimer <= 0f) return false;
             if (_cooldownTimer > 0f) return false;
-            if (CurrentShells <= 0)
-            {
-                _fireBufferTimer = 0f;
-                return false;
-            }
+            // Out of shells: keep the press buffered so it fires on landing once shells refill (GDD fire buffer).
+            if (CurrentShells <= 0) return false;
 
             CurrentShells--;
             _cooldownTimer = _fireCooldown;
@@ -110,8 +105,12 @@ namespace Kickback.Player
             {
                 _groundedTimer = 0f;
             }
+        }
 
-            _wasGroundedEligible = isGroundedEligible;
+        /// <summary>Restarts the grounded-time count; called when a shot leaves the ground so it cannot be instantly refilled.</summary>
+        public void ResetGroundedTimer()
+        {
+            _groundedTimer = 0f;
         }
 
         public void RefillAll()
